@@ -16,9 +16,9 @@ class GoogleRankTool < MCP::Tool
     properties: {
       query: { type: "string" },
       domain: { type: "string" },
-      position: { type: ["integer", "null"] },
-      url: { type: ["string", "null"] },
-      title: { type: ["string", "null"] },
+      position: { anyOf: [{ type: "integer" }, { type: "null" }] },
+      url: { anyOf: [{ type: "string" }, { type: "null" }] },
+      title: { anyOf: [{ type: "string" }, { type: "null" }] },
     },
     required: ["query", "domain", "position"]
   )
