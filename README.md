@@ -1,6 +1,6 @@
 # Ruby MCP server demo
 
-A small rank tracker built with the official [MCP Ruby SDK](https://github.com/modelcontextprotocol/ruby-sdk) (`mcp` gem) and the official [SerpApi Ruby client](https://github.com/serpapi/serpapi-ruby) (`serpapi` gem). It is the companion code for the article *How to Build a Ruby MCP Server with the Official SDK (and Mount It in Rails)*.
+A small rank tracker built with the official [MCP Ruby SDK](https://github.com/modelcontextprotocol/ruby-sdk) (`mcp` gem) and the official [SerpApi Ruby client](https://github.com/serpapi/serpapi-ruby) (`serpapi` gem). It is the companion code for the article [How to Build a Ruby MCP Server](https://serpapi.com/blog/how-to-build-ruby-mcp-server/).
 
 The server exposes:
 
