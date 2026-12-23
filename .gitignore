@@ -1,0 +1,15 @@
+.bundle/
+vendor/bundle/
+.env
+*.log
+
+# Rails app
+app/log/*
+app/tmp/*
+!app/log/.keep
+!app/tmp/.keep
+!app/tmp/pids/
+app/tmp/pids/*
+!app/tmp/pids/.keep
+app/config/master.key
+app/config/credentials.yml.enc
