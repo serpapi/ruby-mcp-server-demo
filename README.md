@@ -14,7 +14,7 @@ The server exposes:
 | Path | What it is |
 | --- | --- |
 | `rank_server.rb` | The server definition: tool, resource, prompt, skill |
-| `server.rb` | Runs the server over stdio |
+| `server.rb` | Runs the server over STDIO |
 | `config.ru` | Runs the server over Streamable HTTP with Rack |
 | `client.rb` | A Ruby MCP client that works against all of the above |
 | `skills/` | The skill the server publishes |
@@ -32,7 +32,7 @@ export SERPAPI_API_KEY=your_key
 
 ## 1. The server (`server.rb`)
 
-`server.rb` speaks MCP over stdio, which is how desktop hosts launch local servers.
+`server.rb` speaks MCP over STDIO, which is how desktop hosts launch local servers.
 
 ```bash
 bundle exec ruby server.rb
@@ -51,9 +51,9 @@ To use it from Claude Desktop or another host that launches local servers, regis
   "mcpServers": {
     "rank-tracker": {
       "command": "bundle",
-      "args": ["exec", "ruby", "/absolute/path/to/ruby-mcp-server/server.rb"],
+      "args": ["exec", "ruby", "/absolute/path/to/ruby-mcp-server-demo/server.rb"],
       "env": {
-        "BUNDLE_GEMFILE": "/absolute/path/to/ruby-mcp-server/Gemfile",
+        "BUNDLE_GEMFILE": "/absolute/path/to/ruby-mcp-server-demo/Gemfile",
         "SERPAPI_API_KEY": "your_key"
       }
     }
@@ -76,7 +76,7 @@ curl -s http://localhost:9292 \
 
 ## 2. The client (`client.rb`)
 
-With no arguments, the client launches `server.rb` itself and talks to it over stdio:
+With no arguments, the client launches `server.rb` itself and talks to it over STDIO:
 
 ```bash
 bundle exec ruby client.rb
@@ -123,8 +123,24 @@ bundle exec ruby test/google_rank_tool_test.rb
 
 ## Inspecting the server
 
-The [MCP Inspector](https://github.com/modelcontextprotocol/inspector) gives you a browser UI for the server:
+The [MCP Inspector](https://github.com/modelcontextprotocol/inspector) gives you a browser UI for the server. Use Inspector 2 (`@latest`); the 1.x line is deprecated. It needs Node.js 22.23.4, 24.22.1, or 26.12.1 and newer.
+
+For the STDIO server:
 
 ```bash
-npx @modelcontextprotocol/inspector bundle exec ruby server.rb
+npx @modelcontextprotocol/inspector@latest -e SERPAPI_API_KEY=$SERPAPI_API_KEY -e BUNDLE_GEMFILE=$PWD/Gemfile -- bundle exec ruby server.rb
 ```
+
+For the HTTP server started with `rackup`:
+
+```bash
+npx @modelcontextprotocol/inspector@latest --server-url http://localhost:9292 --transport http
+```
+
+For the Rails app:
+
+```bash
+npx @modelcontextprotocol/inspector@latest --server-url http://localhost:3000/mcp
+```
+
+Open the full link the Inspector prints, including its access token.
